@@ -125,7 +125,7 @@ func (r *CallRepository) ListRecentCalls(ctx context.Context, chatID string, lim
 	}
 	defer rows.Close()
 
-	out := make([]calls.CallRecord, 0, limit)
+	out := make([]calls.CallRecord, 0)
 	for rows.Next() {
 		var rec calls.CallRecord
 		if err := rows.Scan(
